@@ -35,7 +35,7 @@ const Shop = () => {
     if (!checked.length || !radio.length) {
       if (!filteredProductsQuery.isLoading) {
         // Filter products based on both checked categories and price filter
-        const filteredProducts = filteredProductsQuery.data.filter(
+        const filteredProducts = (filteredProductsQuery.data || []).filter(
           (product) => {
             // Check if the product price includes the entered price filter value
             return (
@@ -165,8 +165,10 @@ const Shop = () => {
           <div className="p-3">
             <h2 className="h4 text-center mb-2">{products?.length} Products</h2>
             <div className="flex flex-wrap">
-              {products.length === 0 ? (
+              {filteredProductsQuery.isLoading ? (
                 <Loader />
+              ) : products?.length === 0 ? (
+                <div className="p-3 w-full text-center text-lg">No products found.</div>
               ) : (
                 products?.map((p) => (
                   <div className="p-3" key={p._id}>
